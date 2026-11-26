@@ -10,7 +10,7 @@ Which of the following are most likely application scenarios for which latency i
 .
 .
 
-<form link cut>
+https://forms.gle/e4A3u88X8zna1gVv7
 
 === Spark Streaming ===
 
