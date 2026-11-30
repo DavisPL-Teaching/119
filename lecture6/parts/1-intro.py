@@ -225,7 +225,7 @@ whole thing to finish.
 That's what we're trying to do going forward, and the Spark Streaming
 API will make this easier.
 
-Sneak peak: 2-microbatching.py has an example of a true streaming pipeline:
+Sneak peak: 2-microbatching.py has an example of a Spark Streaming pipeline.
 
 - orders come in in real time
 
@@ -287,6 +287,21 @@ Today:
 .
 .
 .
+.
+.
+(Nov 30)
+
+Finishing some loose ends:
+
+Last time, we discussed how some applications can benefit from low latency; we will use
+Apache Spark Streaming (a different API) for this purpose.
+
+- Latency-critical, real-time, or streaming applications are those for which we are looking for low latency (typically, sub-second or even millisecond response times).
+
+We motivated how we need to generalize the def. of latency to account for this.
+Rather than using a pipeline of a single item, we have a separate latency **per** item
+that we want to measure separately.
+(Try: uncommenting output.foreach(lambda x: print(f"Processing order... {x}")) above)
 
 === Important definitions ===
 
@@ -338,16 +353,4 @@ Definitions:
 Sneak peak: So far we're measuring end_time and start_time using time.time();
 we haven't talked about how time.time() works or how we are actually measuring
 time (this will come up in part 3).
-
-=== Recap & key points ===
-
-(UPDATE)
-
-- Latency-critical, real-time, or streaming applications are those for which we are looking for low latency (typically, sub-second or even millisecond response times).
-
-- Latency is always measured for a single event
-
-- If throughput is about quantity (how many orders processed), latency is about quality (how fast individual orders processed).
-
-In contrast to "batch processing", "stream processing" or "streaming" applications process each item as soon as it arrives.
 """

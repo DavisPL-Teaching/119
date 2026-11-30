@@ -6,11 +6,24 @@
 
 Last week of classes!
 
+Announcements:
+
+- Course evaluations open; please fill out by Friday (12/4)
+    Your feedback, comments and suggestions, are really helpful and appreciated! I personally read all course evaluations.
+
+- Poll scores synced!
+
+    ALL polls are due by end of day, Friday 12/4, 11:59pm
+
+    Please go back and fill out any missed polls. I will sync for one final time, on Friday morning.
+
 Reminder:
 
 - Final exam next Friday, 10:30am-12:30pm (in this classroom).
 
-  I will do a study guide/course review and post that on Friday
+  I will provide a study guide/course review. This will be posted on Friday
+
+  There will also be a practice final. I will post this soon.
 
 Plan:
 
@@ -20,6 +33,6 @@ Plan:
 
 - Part 2: Spark Streaming
 
-    + And how it works: Microbatching.
+    + And about how it works: a technique called Microbatching.
 
 Questions?

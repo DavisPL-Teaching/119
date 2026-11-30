@@ -1,34 +1,15 @@
 """
 Part 3: Time
 
-=== Quick recap ===
-
-- **Streaming pipelines** process each item as it arrives, without waiting for further items.
-
-    + **Microbatching** is an optimization of streaming pipelines where we group items
-      into small "batches" that we will process together,
-      to help improve efficiency.
-
-    + You can think of microbatching like a combination of streaming and batch processing.
-
-- **Latency** is the response time from when an input enters to when it exits the pipeline.
-
-Similarlities and differences from batch pipelines?
-
-Most concepts from batch pipelines still apply to streaming pipelines:
-  wide/narrow operators and partitioning.
-  lazy/not lazy (we will not cover this aspect)
-
-Differences: Because each item is processed as it arrives, latency is not equal
-    to the running time of the entire batch.
-
 === Measuring time ===
 
-In talking about latency, we constantly referred to time.
+In talking about latency, we repeatedly referred to time:
 
     latency = response time
 
     latency for item X = (exit time for item X) - (entrance time for item X)
+
+    BUT what notion of time to use?
 
 When discussing progress in Spark Streaming, we saw how to use
 time to grab and process "microbatches" of data.
@@ -67,7 +48,9 @@ Where we're going - next time, we will explain a few of these different notions 
 with some examples,
 and their relevance to stream processing pipelines and microbatching in these systems.
 
-***** Where we ended for today *****
+.
+.
+.
 
 Some optional but highly recommended reading:
 https://gist.github.com/timvisee/fcda9bbdff88d45cc9061606b4b923ca
@@ -78,8 +61,6 @@ Optional, but required if you want to implement software that relies on time.
 """
 
 """
-December 3
-
 === Poll ===
 
 <form link cut>

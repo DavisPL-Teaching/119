@@ -14,16 +14,16 @@ https://forms.gle/e4A3u88X8zna1gVv7
 
 === Spark Streaming ===
 
-In particular: Structured Streaming
-Structured = using relational and SQL abstractions
-Structured Streaming syntax is similar (often almost identical) to Spark DataFrames
+API we will use: Structured Streaming
 
-There's an analogy going on here!
-Batch processing application using DataFrames <---> Streaming application using Structured Streaming
+    Structured = using relational and SQL abstractions
 
-Let's see our streaming example in more detail.
+    Structured Streaming syntax is similar (often almost identical) to Spark DataFrames
 
-(We demoed this example last time)
+    Analogy:
+    Batch processing application using DataFrames <---> Streaming application using Structured Streaming
+
+Let's rewrite our batch processing pipeline from Part 1 as a streaming one:
 """
 
 # Old imports
@@ -96,76 +96,75 @@ This will require us to open up another terminal and run the following command:
 """
 
 # We need an input (source)
+# Make sure to run nc -lk above first!
 
-# (Uncomment to run)
-# Set up the input stream using a local network socket
-# One of the ways to get input - from a network socket
-order_stream = spark.readStream.format("socket") \
-    .option("host", "localhost") \
-    .option("port", 9999) \
-    .load()
+# Now, uncomment to run:
 
-# Call the function
-out_stream = process_orders_stream(order_stream)
+# # Set up the input stream using a local network socket
+# # One of the ways to get input - from a network socket
+# order_stream = spark.readStream.format("socket") \
+#     .option("host", "localhost") \
+#     .option("port", 9999) \
+#     .load()
 
-# We need an output (sink)
+# # Call the function
+# out_stream = process_orders_stream(order_stream)
 
-# Print the output stream and run the computation
-out = out_stream.writeStream.outputMode("append").format("console").start()
+# # We need an output (sink)
 
-# Run the pipeline
+# # Print the output stream and run the computation
+# out = out_stream.writeStream.outputMode("append").format("console").start()
 
-# Run until the connection closes.
-out.awaitTermination()
+# # Run the pipeline
+
+# # Run until the connection closes.
+# out.awaitTermination()
 
 """
+Note:
 There are actually two streaming APIs in Spark,
 the old DStream API and the newer Structured Streaming API.
 
 Above uses the Structured Streaming API (which is more modern and flexible
-and solves some problems with DStreams, I also personally found it better
+and solves some problems with DStreams, I also personally found it nicer
 to work with on my machine.)
 
 === Q + A ===
 
-Q: How is the syntax different from a batch pipeline?
+Q: How is the syntax and concepts different from a batch pipeline?
 
 A: It's nearly identical to DataFrames, except the input/output
     input: pass in a stream instead of a dataframe
     output: we call .writeStream.outputMode(...)
 
-Q: How is the behavior different from a batch pipeline?
+    Unlike with a batch pipeline, we also see some new lines like .start() and .awaitTermination():
+    These are used to tell Spark when to start the pipeline,
+    and when to terminate it (waits for ctrl-C).
+    You can also configure different options, for example terminate after inactivity
+    for 1 hour, etc.
 
-A:
-It groups events into "microbatches", and processes each microbatch
-in real time (aiming to achieve low latency)
+    Concepts are basically the same: we still construct, and run, a dataflow graph!
+    It's just that now the data (edges) in the graph
+    represent data streams, with items arriving and being processed in real time
+    (with low latency)
 
-You can also set the microbatch duration
-(1 batch every 1 second, 1 batch every 0.5 seconds, 1 batch every 0.25 seconds, ...)
-depending on your application needs
+Q: But how does Apache Spark achieve that? How does it work?
 
-Q: How does Spark determine when to "run" the pipeline?
+A: It groups events into "microbatches", and processes each microbatch
+in real time (aiming to achieve low latency).
 
-A: Calling .start()
+In fact, Spark Streaming is not actually 100% streaming! It's really
+doing something more clever under the hood: which we can think of as something
+between streaming and batching, to make the streaming pipeline run more efficiently.
 
-Q: How do we know when the pipeline is finished?
+Tradeoff between high throughput and low latency!
 
-A:
-With .awaitTermination() we just wait for the user to terminate the connection
-(ctrl-C)
-You can also configure different options, for example terminate after inactivity
-for 1 hour, etc.
-
-Upshot:
-input/output configuration is different,
-actual application logic of the pipline is the same.
-
-=== Microbatching ===
+=== What is Microbatching? ===
 
 To process a streaming pipeline, Spark groups several recent orders into something
 called a "microbatch", and processes that all at once.
 
-(Side note: this isn't how all streaming frameworks work, but this is
+(Important side note: this isn't how all streaming frameworks work, but this is
 the main idea behind how Spark Streaming works.)
 
 Why does Spark do this?
@@ -183,7 +182,8 @@ Why does Spark do this?
     (Recall: turning operatinos into vector or matrix multiplications is often faster and
      I can only do that if I have many rows that look the same)
 
-So: by grouping items into these "microbatches", Spark hopes to still provide good latency (by processing microbatches frequently, e.g., every half a second) but at the same time benefit from
+By grouping items into these "microbatches", Spark hopes to still provide good latency
+(by processing microbatches frequently, e.g., every half a second) but at the same time benefit from
 throughput optimizations, e.g., parallelism and vectorization.
 
 That leads to an interesting question: how do we determine the microbatches?
@@ -192,6 +192,8 @@ That leads to an interesting question: how do we determine the microbatches?
   but the worse the throughput!
 
 Possible ways?
+
+Some suggestions:
 
 1. Wait 0.5 seconds, collect all items during that second and group it into a batch
 2. Set a limit on the number of items per batch (e.g. 100), once you get 100
@@ -215,11 +217,14 @@ Some observations:
   Suggestion 3 tries to achieve large batch sizes, but caps out at a certain maximum;
   latency will always be at most 2 seconds (often smaller if there are many orders).
 
-=== Another way of thinking about this ===
+=== It's All About Time (TM) ===
 
 It comes down to a question of "time" and how to measure progress.
 
 All distributed systems measure progress by enforcing some notion of "time"
+
+We can think about different strategies for microbatching as different ways of measuring
+the progress of time.
 
 Suggestion #1 measures time in terms of the operating system clock
     (e.g., time.time())
@@ -227,8 +232,7 @@ Suggestion #1 measures time in terms of the operating system clock
 Suggestions #2 measures time in terms of how many items arrive in the pipeline,
 and uses that to decide when to move forward.
 
-    This is related to something called "logical time", and we will cover it in
-    the following part 3.
+    ---> This is related to something called "logical time", and we will cover in part 3.
 
 Both of these suggestions become more interesting/complicated when you consider
 a distributed application, where you might have (say) 5-10 different machines
@@ -243,4 +247,26 @@ to the actual behavior of our pipeline.
 
 That's a bit about why time is important, and we'll get into
 different notions of time in this context next time.
+
+=== Quick recap ===
+
+- **Streaming pipelines** process each item as it arrives, without waiting for further items.
+
+    + **Microbatching** is an optimization of streaming pipelines where we group items
+      into small "batches" that we will process together,
+      to help improve efficiency.
+
+    + You can think of microbatching like a combination of streaming and batch processing.
+
+- **Latency** is the response time from when an input enters to when it exits the pipeline.
+
+Similarities and differences from batch pipelines?
+
+Most concepts from batch pipelines still apply to streaming pipelines:
+
+    wide/narrow operators and partitioning.
+    lazy/not lazy (we will not cover this aspect)
+
+Differences: Because each item is processed as it arrives, latency is not equal
+             sto the running time of the entire batch.
 """
