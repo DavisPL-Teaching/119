@@ -33,6 +33,10 @@ Plan:
 
 - Part 2: Spark Streaming
 
+    + Start with the poll
+
+    + Adapting our example pipeline
+
     + And about how it works: a technique called Microbatching.
 
 Questions?

@@ -3,27 +3,28 @@ Part 3: Time
 
 === Measuring time ===
 
-In talking about latency, we repeatedly referred to time:
+In talking about latency, our formulas repeatedly refer to time:
 
     latency = response time
 
     latency for item X = (exit time for item X) - (entrance time for item X)
 
-    BUT what notion of time to use?
+BUT what notion of time to use?
+what IS time?
 
 When discussing progress in Spark Streaming, we saw how to use
 time to grab and process "microbatches" of data.
 
     Using time to measure out microbatches is actually surprisingly complicated!
 
-    What does it mean to wait for 5ms?
+BUT: what does it mean to wait for 5ms?
 
     Wait for 5ms, process the current batch,
     and I go back to the clock and I see that 7ms have now passed.
     Do I wait for 3 more ms? Or do I wait for 5 more ms?
     What if 20ms have passed?
 
-The problem is:
+There are several problems:
 
     1. Time goes up as we are processing data (whether we want it to or not)
 
@@ -33,16 +34,19 @@ The problem is:
         so it has to use some synthetic "proxy" or digital notion of time to figure
         out how much time has ellapsed.
 
-(Measuring time -- and thus, measuring progress in the system -- is
-central to both of these discussions.)
+    (Time is complicated!
+    Some optional but highly recommended reading:
+    https://gist.github.com/timvisee/fcda9bbdff88d45cc9061606b4b923ca
+    )
+
+Measuring time -- and thus, measuring progress in the system -- is
+central to both of these discussions.
 
 Most commonly (so far in this class), we've used time.time() to get the time;
 which is what we would refer to as "Operating System Time".
 
 This is not quite the same as the true time according to a well calibrated clock on the
 wall; for example, the OS time may be set wrong, or may be in a different time zone.
-
-Time is complicated!
 
 Where we're going - next time, we will explain a few of these different notions of time
 with some examples,
@@ -52,8 +56,6 @@ and their relevance to stream processing pipelines and microbatching in these sy
 .
 .
 
-Some optional but highly recommended reading:
-https://gist.github.com/timvisee/fcda9bbdff88d45cc9061606b4b923ca
 
 (scroll through a few of these)
 
