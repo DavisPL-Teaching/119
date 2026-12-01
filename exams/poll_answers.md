@@ -130,3 +130,6 @@ Wide: 2, 3, 6
 
 Nov 25:
 C and I only: "They are not optimized for latency" and "Reduce functions may be applied out-of-order"
+
+Nov 30:
+B (serving LLM), D (high frequency trading), E (login), F (order qty)

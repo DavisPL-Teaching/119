@@ -6,7 +6,7 @@
 
 Last week of classes!
 
-Announcements:
+Announcements/Reminders:
 
 - Course evaluations open; please fill out by Friday (12/4)
     Your feedback, comments and suggestions, are really helpful and appreciated! I personally read all course evaluations.
@@ -16,8 +16,6 @@ Announcements:
     ALL polls are due by end of day, Friday 12/4, 11:59pm
 
     Please go back and fill out any missed polls. I will sync for one final time, on Friday morning.
-
-Reminder:
 
 - Final exam next Friday, 10:30am-12:30pm (in this classroom).
 

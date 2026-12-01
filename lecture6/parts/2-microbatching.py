@@ -100,27 +100,28 @@ This will require us to open up another terminal and run the following command:
 
 # Now, uncomment to run:
 
-# # Set up the input stream using a local network socket
-# # One of the ways to get input - from a network socket
-# order_stream = spark.readStream.format("socket") \
-#     .option("host", "localhost") \
-#     .option("port", 9999) \
-#     .load()
+# Set up the input stream using a local network socket
+# One of the ways to get input - from a network socket
+order_stream = spark.readStream.format("socket") \
+    .option("host", "localhost") \
+    .option("port", 9999) \
+    .load()
 
-# # Call the function
-# out_stream = process_orders_stream(order_stream)
+# Call the function
+out_stream = process_orders_stream(order_stream)
 
-# # We need an output (sink)
+# We need an output (sink)
 
-# # Print the output stream and run the computation
-# out = out_stream.writeStream.outputMode("append").format("console").start()
+# Print the output stream and run the computation
+out = out_stream.writeStream.outputMode("append").format("console").start()
 
-# # Run the pipeline
+# Run the pipeline
 
-# # Run until the connection closes.
-# out.awaitTermination()
+# Run until the connection closes.
+out.awaitTermination()
 
 """
+(SKIP)
 Note:
 There are actually two streaming APIs in Spark,
 the old DStream API and the newer Structured Streaming API.
@@ -130,6 +131,7 @@ and solves some problems with DStreams, I also personally found it nicer
 to work with on my machine.)
 
 === Q + A ===
+(SKIP)
 
 Q: How is the syntax and concepts different from a batch pipeline?
 
@@ -179,7 +181,7 @@ Why does Spark do this?
 
   - We never benefit from techniques like vectorization (we can't put multiple orders into vector operations on a CPU or GPU)
 
-    (Recall: turning operatinos into vector or matrix multiplications is often faster and
+    (Recall: turning operations into vector or matrix multiplications is often faster and
      I can only do that if I have many rows that look the same)
 
 By grouping items into these "microbatches", Spark hopes to still provide good latency
@@ -199,6 +201,37 @@ Some suggestions:
 2. Set a limit on the number of items per batch (e.g. 100), once you get 100
    items, close the batch
 3. Set a limit on the number of items, OR wait for a 2 second timeout
+
+.
+.
+.
+.
+.
+
+Quick recap:
+
+- We saw an example of a true streaming pipeline:
+  using Spark Streaming; this time, items are processed
+  in real time as they arrive
+  (latency-critical / latency matters)
+
+- But, we saw that under the hood, Spark Streaming was
+  cheating and actually combining both batching and streaming!
+
+    Uses technique: microbatching
+
+- Microbatching: aims to provide the benefits of both high
+  throughput and low latency, without compromising the other,
+  by assigning all items into small batches
+
+- Poll: We got practice with identifying when an application
+  might benefit from low latency
+
+  (With apologies for my mistake in the discussion of that poll.
+   Correct answers: 2, 4, 5, 6.)
+
+Where we ended for 11/30.
+-----
 
 Some observations:
 

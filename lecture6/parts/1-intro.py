@@ -105,7 +105,7 @@ def process_orders_batch(orders):
     output = orders_rdd.flatMap(expand_order).map(process_order)
 
     # Ignore this for now
-    # output.foreach(lambda x: print(f"Processing order... {x}"))
+    output.foreach(lambda x: print(f"Processing order... {x}"))
     # Be able to complete processing of each order here.
 
     # output.foreach(lambda x: print("END TIME:", time.time()))
@@ -303,7 +303,7 @@ Rather than using a pipeline of a single item, we have a separate latency **per*
 that we want to measure separately.
 (Try: uncommenting output.foreach(lambda x: print(f"Processing order... {x}")) above)
 
-=== Important definitions ===
+=== Important definitions & Key Facts ===
 
 Definitions:
 
