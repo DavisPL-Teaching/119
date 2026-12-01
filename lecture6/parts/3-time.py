@@ -1,6 +1,46 @@
 """
 Part 3: Time
 
+=== Poll ===
+
+https://forms.gle/CScNTm3sRgxTV1ceA
+
+A dataflow graph contains two nodes, a "map" node and a "filter" node:
+
+(input dataset) -> (map) -> (filter)
+
+The pipeline is evaluated as a streaming pipeline.
+
+If the input dataset has 500 items, the map stage takes 1 ms per input item, and the filter stage takes 1 ms per input item, and map and filter are done in parallel, what is the latency of the pipeline in milliseconds?
+
+Would your answer change if the pipeline was executed based on microbatch sizes of 5 ms?
+
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+.
+
+Walkthrough:
+See extras/streaming_pipeline_latency_walkthrough.md.
+"""
+
+"""
 === Measuring time ===
 
 In talking about latency, our formulas repeatedly refer to time:
@@ -60,40 +100,6 @@ and their relevance to stream processing pipelines and microbatching in these sy
 (scroll through a few of these)
 
 Optional, but required if you want to implement software that relies on time.
-"""
-
-"""
-=== Poll ===
-
-<form link cut>
-
-A dataflow graph contains two nodes, a "map" node and a "filter" node:
-
-(input dataset) -> (map) -> (filter)
-
-The pipeline is evaluated as a streaming pipeline.
-
-If the input dataset has 500 items, the map stage takes 1 ms per input item, and the filter stage takes 1 ms per input item, and map and filter are done in parallel, what is the latency of the pipeline in milliseconds?
-
-Answer:
-
-- This is a streaming pipeline, so one item comes in at a time.
-- Takes 1 ms to do map, 1 ms to do filter, and we have to do these in order, so 2 ms total
-
-Bonus question:
-Would your answer change if the pipeline was based on microbatch sizes of 5 ms?
-
-- we wait for 5ms for the microbatch -- on average, we wait 2.5ms per item
-- we do 1ms for map
-- we do 1ms for filer
-- total latency
-    = average of (end_time_item_X - start_time_item_X)
-    = (2.5ms) + 1ms + 1ms = 4.5ms.
-
-4.5 ms > 2ms, so we will wait longer on average (latency will increase).
-
-This is always the case - microbatch trades latency for throughput.
-(Higher latency, but we get higher throughput in return.)
 """
 
 """
@@ -180,17 +186,8 @@ In practice, systems only have access to one or more "synthetic" notions of time
 
 === Code example ===
 
-Let's edit our streaming pipeline to log each notion of time.
-
-Syntax we need to know:
-    df.withColumn(...)
-
-    current_timestamp()
-
-    time.time()
-
-New concepts:
-    UDF = User Defined Function
+The following is an edited version of our streaming pipeline
+to log each notion of time.
 
 In the interest of time I will probably
 just show the final code and what it does.

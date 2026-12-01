@@ -38,3 +38,38 @@ Plan:
     + And about how it works: a technique called Microbatching.
 
 Questions?
+
+### Tuesday, Dec 2
+
+Last week of classes
+
+Reminders:
+
+- Course evaluations open; please fill out by Friday (12/4)
+
+- ALL polls are due by end of day, Friday 12/4, 11:59pm
+
+- Final exam next Friday, 10:30am-12:30pm (in this classroom).
+
+    Practice final now available
+
+    I will provide a study guide/course review. This will be posted on Friday
+
+Plan:
+
+- Loose ends on Part 2: Spark Streaming and Microbatching
+
+    + Comparing our suggestions
+
+    + How it affects latency
+
+    + Measuring time (tying into today's lecture)
+
+- Poll: Latency of an example streaming pipeline
+
+- Today's lecture: Time in a Distributed System
+
+    + Different notions of time:
+        Real time, system time, event time, logical time.
+
+Questions?
