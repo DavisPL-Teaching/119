@@ -252,12 +252,10 @@ Some observations:
 
 === It's All About Time (TM) ===
 
-It comes down to a question of "time" and how to measure progress.
+We can think about different strategies for microbatching as different ways
+to measure time and progress.
 
-All distributed systems measure progress by enforcing some notion of "time"
-
-We can think about different strategies for microbatching as different ways of measuring
-the progress of time.
+All distributed systems have to solve this question in some way.
 
 Suggestion #1 measures time in terms of the operating system clock
     (e.g., time.time())
@@ -275,7 +273,7 @@ they are measuring and enforcing.
 This turns out to be very important, so it is the next thing we will
 cover in the context of streaming pipelines.
 
-It is also important to how we measure latency and can be important
+It also relates to how we measure latency and can be important
 to the actual behavior of our pipeline.
 
 That's a bit about why time is important, and we'll get into

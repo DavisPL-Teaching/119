@@ -65,11 +65,13 @@ Plan:
 
     + Measuring time (tying into today's lecture)
 
-- Poll: Latency of an example streaming pipeline
+- Poll (latency in streaming systems)
 
-- Today's lecture: Time in a Distributed System
+- Part 3: Time in a Distributed System
 
     + Different notions of time:
         Real time, system time, event time, logical time.
+
+    + This is the last major concept we will discuss that will be covered on the final exam.
 
 Questions?

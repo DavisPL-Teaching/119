@@ -5,13 +5,13 @@ Part 3: Time
 
 https://forms.gle/CScNTm3sRgxTV1ceA
 
-A dataflow graph contains two nodes, a "map" node and a "filter" node:
+Consider a dataflow graph with two nodes, a "map" node and a "filter" node:
 
 (input dataset) -> (map) -> (filter)
 
-The pipeline is evaluated as a streaming pipeline.
+The pipeline is evaluated as a streaming pipeline. Assume no microbatching.
 
-If the input dataset has 500 items, the map stage takes 1 ms per input item, and the filter stage takes 1 ms per input item, and map and filter are done in parallel, what is the latency of the pipeline in milliseconds?
+If the input dataset has 500 items, the map stage takes 1 ms per input item, and the filter stage takes 1 ms per input item, and map and filter are done in parallel as much as possible - what is the latency of the pipeline in milliseconds?
 
 Would your answer change if the pipeline was executed based on microbatch sizes of 5 ms?
 
@@ -249,8 +249,8 @@ def log_delay(stream):
 
 def process_orders_stream_with_timing(order_stream):
     # Code from before
-    df0 = order_stream.select(from_json(col("value").cast("string"), schema).alias("parsed_value"))
-    df1 = df0.select(
+    df = order_stream.select(from_json(col("value").cast("string"), schema).alias("parsed_value"))
+    df = df.select(
         col("parsed_value.order_number").alias("order_number"),
         col("parsed_value.item").alias("item"),
         col("parsed_value.timestamp").alias("timestamp"),
@@ -258,24 +258,21 @@ def process_orders_stream_with_timing(order_stream):
     )
 
     # Uncomment to include
-    df1 = log_time(df1, "start")
+    df = log_time(df, "start")
 
-    df2 = df1.withColumn("order_numbers", array_repeat(col("order_number"), col("qty")))
+    df = df.withColumn("order_numbers", array_repeat(col("order_number"), col("qty")))
 
-    # Uncomment to include
-    df3 = df2.select(explode(col("order_numbers")).alias("order_no"), col("item"), col("timestamp"), col("system_time_start"), col("spark_time_start"))
+    df = df.select(explode(col("order_numbers")).alias("order_no"), col("item"), col("timestamp"), col("system_time_start"), col("spark_time_start"))
 
-    # Uncomment to include
-    df3 = log_delay(df3)
-
-    # Uncomment to include
-    df3 = log_time(df3, "end")
+    # Uncomment to include additional lines
+    # df = log_delay(df)
+    # df = log_time(df, "end")
 
     # Return
-    return df3
+    return df
 
-# # (Uncomment to run)
-# # Remember to load up nc -lk 9999 before starting!
+# (Uncomment to run)
+# Remember to load up nc -lk 9999 before starting!
 # order_stream = spark.readStream.format("socket") \
 #     .option("host", "localhost") \
 #     .option("port", 9999) \
@@ -293,25 +290,10 @@ Everything in a microbatch has the same Spark timestamp!
 
 This is how Spark tracks progress for a microbatch.
 
-----------
-*** picking up here for Friday ***
-
 e.g., Spark waits for around ~500 ms and collects all items in that microbatch,
 ALL of them get assigned the same "Spark timestamp".
 
-If you like you can think about latency in this way:
-
-    latency = end_time_item_X - start_time_item_X
-
-    what type of time?
-    For the purposes of a streaming system:
-    system time when the event enters and leaves our system
-
-        system time at end - system time at start.
-
-    (To be truly accurate, we should log the system time before/after entering
-    the pipeline at all, here we log it as part of the pipeline, which is
-    just for illustration purposes)
+=== Exercises ===
 
 Things to play with:
 
@@ -405,10 +387,12 @@ but if you're implementing a real system under the hood, the implementation
 should rely on things like system time and logical time to ensure progress
 and to measure time within the system.
 
-=== System time variants in a streaming system ===
+=== System time (and variants) in a streaming system ===
 
 In Spark Streaming, Spark uses system time internally to
 measure and track progress within the pipeline.
+
+And, we would typically measure latency using system time.
 
 Spark actually assigns a timestamp to each microbatch
 and uses the timestamp throughout the pipeline.
@@ -417,5 +401,5 @@ We have seen these variants in the above code example:
 - Input data timestamp - event time
 - Spark timestamp - system time (at the start of the batch)
 - Arrival time - system time (at the data item arrival)
-- Exit time - system time (at the data item exit)
+- Exit time - system time (at the data item exit).
 """
