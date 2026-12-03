@@ -11,7 +11,7 @@ What type of time corresponds to each of the following scenarios?
 
 Select all that apply
 
-<form link cut>
+https://forms.gle/bid5nxgapWUALduV7
 
 === Summary ===
 

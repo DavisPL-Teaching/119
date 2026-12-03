@@ -398,11 +398,6 @@ Q: Which of 1-4 are guaranteed to be monotonic?
 
     Is monotonic, by design.
 
-Q: In the context of a streaming application, which of the above do you think is useful?
-
-A:
-    OS time, event time, monotonic time.
-
 As a general rule,
 for queries on the data you should compute using event time,
 but if you're implementing a real system under the hood, the implementation
@@ -411,17 +406,17 @@ and to measure time within the system.
 
 === System time (and variants) in a streaming system ===
 
-In Spark Streaming, Spark uses system time internally to
+- In Spark Streaming, Spark uses system time internally to
 measure and track progress within the pipeline.
 
-And, we would typically measure latency using system time.
+- And, we would typically measure latency using system time.
 
-Spark actually assigns a timestamp to each microbatch
-and uses the timestamp throughout the pipeline.
+- Spark assigns a timestamp to each microbatch
+  and uses the timestamp throughout the pipeline.
 
-We have seen these variants in the above code example:
-- Input data timestamp - event time
-- Spark timestamp - system time (at the start of the batch)
-- Arrival time - system time (at the data item arrival)
-- Exit time - system time (at the data item exit).
+- We have seen these time variants in the above code example:
+    + Input data timestamp - event time
+    + Spark timestamp - system time (at the start of the batch)
+    + Arrival time - system time (at the data item arrival)
+    + Exit time - system time (at the data item exit).
 """

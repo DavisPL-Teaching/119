@@ -39,7 +39,7 @@ Plan:
 
 Questions?
 
-### Tuesday, Dec 2
+### Wednesday, Dec 2
 
 2nd to last day of class!
 
@@ -76,3 +76,27 @@ Plan:
     + This is the last major concept we will discuss that will be covered on the final exam.
 
 Questions?
+
+### Friday, Dec 4
+
+Last day of class!
+
+- Course evaluations by today
+
+- ALL polls are due by end of today, 11:59pm
+
+- Final exam next Friday, 10:30am-12:30pm (in this classroom).
+
+    Practice final available
+
+    Study guide/course review today
+
+Plan:
+
+- Monotonicity of time (Part 3)
+
+- End notes (Part 4)
+
+- (Optional) Pointer to further materials (not covered on exam) (Lecture 7)
+
+- Study guide / course review.
