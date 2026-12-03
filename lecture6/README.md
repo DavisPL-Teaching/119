@@ -41,7 +41,7 @@ Questions?
 
 ### Tuesday, Dec 2
 
-Last week of classes
+2nd to last day of class!
 
 Reminders:
 
@@ -51,7 +51,8 @@ Reminders:
 
 - Final exam next Friday, 10:30am-12:30pm (in this classroom).
 
-    Practice final now available
+    Practice final now available!
+    https://piazza.com/class/ms5m0v40uh8613/post/97
 
     I will provide a study guide/course review. This will be posted on Friday
 

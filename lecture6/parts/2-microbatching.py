@@ -299,5 +299,5 @@ Most concepts from batch pipelines still apply to streaming pipelines:
     lazy/not lazy (we will not cover this aspect)
 
 Differences: Because each item is processed as it arrives, latency is not equal
-             sto the running time of the entire batch.
+             sto the running time of the entire pipeline.
 """

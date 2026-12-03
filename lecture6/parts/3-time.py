@@ -38,6 +38,18 @@ Would your answer change if the pipeline was executed based on microbatch sizes 
 
 Walkthrough:
 See extras/streaming_pipeline_latency_walkthrough.md.
+
+Latency without microbatching:
+- have to wait 1 ms for map
+- have to wait 1 ms for filter
+- add up: 2 ms total.
+
+Latency with microbatching:
+- have to wait for 5 ms microbatch to complete (on average, wait 2.5 ms)
+- have to wait 1 ms for map
+- have to wait 1 ms for filter
+
+- add up: 2.5 + 1 + 1 = 4.5 ms latency.
 """
 
 """
@@ -51,6 +63,8 @@ In talking about latency, our formulas repeatedly refer to time:
 
 BUT what notion of time to use?
 what IS time?
+
+(SKIP some of this discussion)
 
 When discussing progress in Spark Streaming, we saw how to use
 time to grab and process "microbatches" of data.
@@ -105,16 +119,19 @@ Optional, but required if you want to implement software that relies on time.
 """
 === Different definitions of time ===
 
+What are the different notions of time that matter - or can be used -
+in a streaming system?
+
 Unlike a batch pipeline, streaming pipelines use time to figure out which items
 to process! (e.g., microbatching - wait for 5 ms)
 
-But how do we measure time?
+In other words - how do we measure time in a streaming system?
 
 I'd like you to know the following definitions of time in general:
 
 1. Real time (also known as "wall clock time")
     Time in the real world.
-    Right now, it's 3:38pm (Pacific time) on December 3, 2025.
+    Right now, it's 3:47pm (Pacific time) on December 2, 2026.
     Problem: technically speaking, your application does not have access to real time.
     Assuming your application does have access to the real time can lead to bugs
     in a distributed system.
@@ -272,7 +289,7 @@ def process_orders_stream_with_timing(order_stream):
     return df
 
 # (Uncomment to run)
-# Remember to load up nc -lk 9999 before starting!
+# # Remember to load up nc -lk 9999 before starting!
 # order_stream = spark.readStream.format("socket") \
 #     .option("host", "localhost") \
 #     .option("port", 9999) \
@@ -293,7 +310,10 @@ This is how Spark tracks progress for a microbatch.
 e.g., Spark waits for around ~500 ms and collects all items in that microbatch,
 ALL of them get assigned the same "Spark timestamp".
 
+----- Where we ended for 12/2 -----
+
 === Exercises ===
+(SKIP)
 
 Things to play with:
 
@@ -321,6 +341,8 @@ Things to play with:
 7. Are some of the columns redundant? Remove them.
 
 === Discussion ===
+
+(Picking up here for 12/2)
 
 Monotonicity:
 
