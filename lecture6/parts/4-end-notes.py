@@ -4,6 +4,7 @@ Part 4: End notes
 === Poll ===
 
 This is the last poll!
+This poll will be made available ahead of time, since today (12/4) is the last day to submit all polls.
 
 What type of time corresponds to each of the following scenarios?
 
