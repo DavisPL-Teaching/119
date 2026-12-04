@@ -2,7 +2,7 @@
 
 Study list of topics for the final.
 
-Topics marked (*) are especially challenging or important (or both).
+Topics marked (*) are especially challenging or important.
 
 ## Lectures 1-4
 
@@ -28,9 +28,11 @@ Suggested review topics based on the midterm:
     real-world example, we're really looking for things specific to that
     dataset or real-world example.
 
-- Not covered on the midterm, but will be covered on the final: (*)
+- Not covered on the midterm, but will be covered on the final:
 
-    Amdahl's law (throughput <= T / S) and maximum speedup case (S)
+    Pipeline parallelism and identifying it in the dataflow graph (*)
+
+    Amdahl's law (throughput <= T / S) and maximum speedup case (S) (*)
 
 ## Lecture 5
 

@@ -56,9 +56,14 @@ Let's cover a few of these:
 
 - Too much data
 
+    (Try out:
+     Go back to the pipeline in Part 2 - try running this with one of the "stress testing" inputs
+     in orders.md!)
 .
 .
 .
+
+=== Extra questions (SKIP) ===
 
 Q: How do we deal with out-of-order data?
 

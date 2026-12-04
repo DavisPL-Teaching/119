@@ -81,24 +81,26 @@ Questions?
 
 Last day of class!
 
-- Course evaluations by today
-
 - ALL polls are due by end of today, 11:59pm
+
+- Course evaluations close today
 
 - HW2 graded:
     https://piazza.com/class/ms5m0v40uh8613/post/100
 
     HW1/HW2 makeup option:
     https://piazza.com/class/ms5m0v40uh8613/post/101
-    Basically if you got less than 80/100, you can make up some of the lost points (up to a maximum of 80)
+    If you got less than 80/100, you can make up some of the lost points (up to a maximum of 80)
 
-    Please submit this option in Gradescope (please don't submit anything if you got 80 or more).
+    Please submit under the new option in Gradescope (please don't submit anything if you got 80 or more).
 
 - Final exam next Friday, 10:30am-12:30pm (in this classroom).
 
-    Practice final
+    Go over practice final + polls
 
     Study guide/course review now available: see `exams/`
+
+    My OH today 415pm.
 
 Plan:
 
@@ -109,3 +111,5 @@ Plan:
 - (Optional) Pointer to further materials (not covered on exam) (Lecture 7)
 
 - Go over study guide / course review.
+
+Questions?

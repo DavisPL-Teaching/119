@@ -340,6 +340,8 @@ Things to play with:
 
 7. Are some of the columns redundant? Remove them.
 
+--------------------------
+
 === Discussion ===
 
 (Picking up here for 12/2)
@@ -396,7 +398,20 @@ Q: Which of 1-4 are guaranteed to be monotonic?
 
 4. Logical time:
 
-    Is monotonic, by design.
+    Logical time is monotonic, by design.
+
+    Q from Piazza: doesn't this contradict concurrency, what if
+    multiple workers updating the logical time?
+
+    A: One way to think of it, each worker should have its own counter
+
+    Think of logical time as a counter that increments, representing time --
+    we can't have multiple workers updating it
+
+    this is closely related to an important idea in distributed systems
+    called vector clocks!
+
+=== When to use different forms of time? ===
 
 As a general rule,
 for queries on the data you should compute using event time,
