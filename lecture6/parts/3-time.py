@@ -403,7 +403,10 @@ Q: Which of 1-4 are guaranteed to be monotonic?
     Q from Piazza: doesn't this contradict concurrency, what if
     multiple workers updating the logical time?
 
-    A: One way to think of it, each worker should have its own counter
+    A1: True, but that just means we should not use concurrency to
+        update a single logical time conter
+
+    A2: One way to think of it, each worker should have its own counter
 
     Think of logical time as a counter that increments, representing time --
     we can't have multiple workers updating it
@@ -424,11 +427,12 @@ and to measure time within the system.
 - In Spark Streaming, Spark uses system time internally to
 measure and track progress within the pipeline.
 
-- And, we would typically measure latency using system time.
-
 - Spark assigns a timestamp to each microbatch
   and uses the timestamp throughout the pipeline.
 
+  - And, we would typically measure latency using system time.
+
+(SKIP)
 - We have seen these time variants in the above code example:
     + Input data timestamp - event time
     + Spark timestamp - system time (at the start of the batch)

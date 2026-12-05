@@ -32,7 +32,7 @@ Suggested review topics based on the midterm:
 
     Pipeline parallelism and identifying it in the dataflow graph (*)
 
-    Amdahl's law (throughput <= T / S) and maximum speedup case (S) (*)
+    Amdahl's law (speedup <= T / S) and maximum speedup case (S) (*)
 
 ## Lecture 5
 
@@ -82,10 +82,10 @@ Suggested review topics based on the midterm:
 
 - Fault tolerance:
 
-    + Know: three types of faults: node faults, network faults, Byzantine faults
-
     + you may assume that Spark tolerates node failures (RDDs can recover from a computer or worker crash),
       we will not worry about how
+
+    + Know: three types of faults: node faults, network faults, Byzantine faults
 
 - Drawing a PySpark or MapReduce computation as a dataflow graph
 

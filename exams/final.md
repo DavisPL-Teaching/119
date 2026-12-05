@@ -2,7 +2,7 @@
 
 Friday, Dec 11, 10:30am-12:30pm, same room as lecture
 
-Closed-book, on paper, one-sided cheat sheet allowed (handwritten or typed).
+Cumulative, closed-book, on paper, one-sided cheat sheet allowed (handwritten or typed).
 
 Expect a similar structure to the practice final:
 10 true/false, 8 multiple choice / short answer, 2 free response

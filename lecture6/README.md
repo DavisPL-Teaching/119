@@ -81,6 +81,14 @@ Questions?
 
 Last day of class!
 
+- Final exam 1 week from today Friday, 10:30am-12:30pm (in this classroom).
+
+    Go over practice final + polls
+
+    Study guide/course review now available: see `exams/`
+
+    My OH today 415pm, TA OH: Monday 415pm
+
 - ALL polls are due by end of today, 11:59pm
 
 - Course evaluations close today
@@ -94,17 +102,11 @@ Last day of class!
 
     Please submit under the new option in Gradescope (please don't submit anything if you got 80 or more).
 
-- Final exam next Friday, 10:30am-12:30pm (in this classroom).
-
-    Go over practice final + polls
-
-    Study guide/course review now available: see `exams/`
-
-    My OH today 415pm.
-
 Plan:
 
 - Monotonicity of time (Part 3)
+
+- Go over poll (start of Part 4)
 
 - End notes (Part 4)
 
